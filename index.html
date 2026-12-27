@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Złota godzina</title>
+  <meta name="description" content="Wschód, zachód, złota i niebieska godzina dla wybranego miasta. Czasy liczone w przeglądarce.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f0e8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12110f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238d5b12'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23fffaf3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#godziny">Przejdź do godzin</a>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Światło dnia</p>
+      <h1>Złota godzina</h1>
+      <p class="lede">Kiedy słońce daje miękkie światło do zdjęć i spaceru. Wybierz miejsce, reszta liczy się w przeglądarce.</p>
+    </header>
+
+    <main>
+      <form id="search-form" role="search">
+        <label for="query">Miejscowość</label>
+        <div class="search-row">
+          <input id="query" name="query" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="np. Gdańsk albo Lizbona">
+          <button type="submit">Szukaj</button>
+        </div>
+      </form>
+      <p id="search-status" class="status" role="status"></p>
+      <ul id="results" class="results" hidden></ul>
+
+      <div id="chips" class="chips" role="group" aria-label="Miasta w Polsce"></div>
+
+      <div class="tools">
+        <button type="button" id="geo">Użyj mojej lokalizacji</button>
+        <button type="button" id="fav" class="ghost" aria-pressed="false">Zapisz miejsce</button>
+      </div>
+
+      <section aria-labelledby="place-title">
+        <div class="place-head">
+          <h2 id="place-title">—</h2>
+          <p id="place-meta"></p>
+        </div>
+        <div id="days" class="days" role="tablist" aria-label="Wybór dnia"></div>
+
+        <article class="hero">
+          <p class="eyebrow" id="hero-kicker">Teraz</p>
+          <h3 id="hero-title">…</h3>
+          <p id="hero-sub"></p>
+        </article>
+        <p id="hero-live" class="sr" aria-live="polite"></p>
+
+        <div id="godziny">
+          <h3 class="section-label">Oś doby</h3>
+          <div id="track" class="track" role="img" aria-label="Oś czasu światła w ciągu doby"></div>
+          <div id="scale" class="scale" aria-hidden="true"></div>
+          <ul class="legend">
+            <li><span class="swatch gold"></span> Złota godzina</li>
+            <li><span class="swatch blue"></span> Niebieska</li>
+            <li><span class="swatch day"></span> Powyżej 6°</li>
+          </ul>
+          <h3 class="section-label">Godziny</h3>
+          <dl id="stats" class="stats"></dl>
+        </div>
+      </section>
+
+      <section aria-labelledby="saved-title">
+        <h2 id="saved-title">Zapisane</h2>
+        <p id="saved-empty" class="muted">Brak zapisanych miejsc. Zostają tylko w tej przeglądarce.</p>
+        <ul id="saved" class="saved"></ul>
+      </section>
+
+      <details>
+        <summary>Co oznaczają te godziny</summary>
+        <p>Złota godzina to czas, gdy słońce jest między horyzontem a 6° nad nim. Światło jest miękkie i ciepłe.</p>
+        <p>Niebieska godzina to świt i zmierzch cywilny: od 6° pod horyzontem do wschodu oraz od zachodu do 6° pod horyzontem.</p>
+        <p>Zimą w Polsce słońce czasem nie dochodzi do 6°. Wtedy miękkie światło trwa od wschodu do zachodu. Za kołem podbiegunowym aplikacja mówi wprost, gdy słońce nie wschodzi albo nie zachodzi.</p>
+        <p>Czasy są dla płaskiego horyzontu, z dokładnością około 1–2 minut. Góry i budynki przesuwają wschód. Zachmurzenia tu nie ma.</p>
+      </details>
+    </main>
+
+    <footer>
+      <p>Położenie słońca liczy przeglądarka (wzory SunCalc, Vladimir Agafonkin, MIT). Szukanie miejscowości: Open-Meteo Geocoding, bez klucza. Zapisane miejsca nie opuszczają urządzenia.</p>
+    </footer>
+    <noscript><p>Do wyliczenia słońca potrzebny jest JavaScript.</p></noscript>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
